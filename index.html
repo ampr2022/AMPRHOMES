@@ -1,190 +1,339 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Furniture Store</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMPR Homes - Transforming Spaces | Custom Furniture &amp; Stonework</title>
+  <meta name="description" content="AMPR Homes, C-132 Mayapuri Phase-2 Industrial Area, New Delhi - 110064. Bespoke furniture, stonework, resin tables, sofas &amp; interior fabrication.">
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; background: #f7f7f7; color: #222; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: #fff; border-bottom: 1px solid #ddd; }
-    .brand { font-size: 20px; font-weight: bold; }
-    .nav-actions button { margin-left: 8px; padding: 8px 14px; cursor: pointer; }
-    main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .card { background: #fff; padding: 16px; border: 1px solid #e2e2e2; border-radius: 6px; }
-    .hidden { display: none !important; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); display: flex; align-items: center; justify-content: center; }
-    .modal { background: #fff; padding: 24px; border-radius: 8px; width: 100%; max-width: 340px; }
-    .modal input { width: 100%; padding: 10px; margin: 10px 0; box-sizing: border-box; }
-    .error { color: #c62828; font-size: 14px; min-height: 20px; }
-    #adminPanel { margin-top: 28px; background: #fff; border: 2px solid #222; border-radius: 8px; padding: 20px; }
-    .admin-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #f8f6f2; color: #2d2620; line-height: 1.6; }
+    header {
+      background: #142731; color: #fff; padding: 12px 5%;
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.25); flex-wrap: wrap; gap: 10px;
+    }
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo img {
+      height: 52px; width: 52px; object-fit: cover; border-radius: 8px;
+      border: 1px solid rgba(226,184,119,0.5); background: #142731;
+    }
+    .logo-text h1 { font-size: 21px; color: #e2b877; letter-spacing: 1px; line-height: 1.1; }
+    .logo-text p { font-size: 11px; color: #d6cfc7; letter-spacing: 1px; text-transform: uppercase; }
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 15px; }
+    nav a { color: #f5f0e8; text-decoration: none; font-size: 15px; font-weight: 500; transition: color 0.3s; }
+    nav a:hover { color: #e2b877; }
+    #adminToggleBtn {
+      display: none; background: #d97706; color: #fff; border: none;
+      padding: 7px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold;
+    }
+    #adminToggleBtn:hover { background: #b45309; }
+    .hero {
+      background: linear-gradient(rgba(20,39,49,0.88), rgba(20,39,49,0.88)), #142731;
+      color: #fff; text-align: center; padding: 70px 20px;
+    }
+    .hero-logo {
+      width: 110px; height: 110px; object-fit: cover; border-radius: 14px;
+      margin-bottom: 16px; border: 2px solid #e2b877; box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+    }
+    .hero .badge {
+      display: inline-block; background: rgba(226,184,119,0.2); border: 1px solid #e2b877;
+      color: #e2b877; padding: 5px 15px; border-radius: 20px; font-size: 13px; margin-bottom: 16px;
+    }
+    .hero h2 { font-size: 36px; margin-bottom: 14px; line-height: 1.2; }
+    .hero p { font-size: 17px; max-width: 720px; margin: 0 auto 26px; color: #e6dfd5; }
+    .hero-btns a {
+      display: inline-block; padding: 12px 26px; border-radius: 30px;
+      text-decoration: none; font-weight: 600; margin: 6px; transition: 0.3s;
+    }
+    .btn-primary { background: #c5964f; color: #fff; }
+    .btn-primary:hover { background: #a87d3c; }
+    .btn-outline { border: 2px solid #e2b877; color: #e2b877; }
+    .btn-outline:hover { background: #e2b877; color: #142731; }
+    .features {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px; background: #fff; padding: 25px 5%; text-align: center; border-bottom: 1px solid #e5ded3;
+    }
+    .feature-box h4 { color: #142731; font-size: 16px; margin-bottom: 4px; }
+    .feature-box p { color: #6e6357; font-size: 13px; }
+    #adminPanel {
+      display: none; background: #fffbeb; border: 2px solid #f59e0b; border-radius: 12px;
+      padding: 22px; max-width: 900px; margin: 25px auto; box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+    #adminPanel h3 { color: #92400e; margin-bottom: 12px; font-size: 20px; }
+    .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .admin-grid input, .admin-grid textarea {
+      width: 100%; padding: 9px; border: 1px solid #d1c7b8; border-radius: 6px; font-size: 14px;
+    }
+    .admin-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .btn-admin { padding: 9px 16px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px; }
+    .btn-add { background: #16a34a; color: #fff; }
+    .btn-download { background: #2563eb; color: #fff; }
+    .btn-logout { background: #dc2626; color: #fff; }
+    .section { padding: 55px 5%; max-width: 1200px; margin: auto; }
+    .section-title { text-align: center; margin-bottom: 35px; }
+    .section-title span { color: #c5964f; font-size: 13px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; }
+    .section-title h3 { font-size: 30px; color: #142731; margin-top: 5px; }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .card {
+      background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      border: 1px solid #ebe4d8; display: flex; flex-direction: column; position: relative;
+    }
+    .card img { width: 100%; height: 220px; object-fit: cover; background: #e9e2d8; }
+    .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+    .card-body h4 { font-size: 18px; color: #142731; margin-bottom: 6px; }
+    .card-body p { font-size: 14px; color: #5f554a; margin-bottom: 12px; flex: 1; }
+    .price { font-size: 16px; font-weight: bold; color: #b45309; margin-bottom: 12px; }
+    .btn-whatsapp {
+      display: block; text-align: center; background: #25D366; color: #fff;
+      text-decoration: none; padding: 10px; border-radius: 8px; font-weight: 600; font-size: 14px;
+    }
+    .btn-whatsapp:hover { background: #1ebe5d; }
+    .card-admin-btns { display: none; gap: 8px; margin-top: 10px; }
+    .card-admin-btns button {
+      flex: 1; padding: 6px; border: none; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer;
+    }
+    .btn-edit-item { background: #f59e0b; color: #fff; }
+    .btn-del-item { background: #ef4444; color: #fff; }
+    .form-container {
+      background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      max-width: 650px; margin: auto; border: 1px solid #ebe4d8;
+    }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 14px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid #d1c7b8; border-radius: 8px; font-size: 15px;
+    }
+    .btn-submit {
+      width: 100%; background: #142731; color: #e2b877; border: none;
+      padding: 12px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer;
+    }
+    footer { background: #142731; color: #d6cfc7; padding: 40px 5% 20px; margin-top: 40px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; max-width: 1200px; margin: auto; }
+    .footer-logo { width: 75px; height: 75px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; border: 1px solid #e2b877; }
+    footer h4 { color: #e2b877; margin-bottom: 10px; font-size: 18px; }
+    footer p, footer a { color: #d6cfc7; font-size: 14px; text-decoration: none; display: block; margin-bottom: 6px; }
+    .copyright {
+      text-align: center; margin-top: 28px; padding-top: 15px;
+      border-top: 1px solid #263f4d; font-size: 13px; color: #a89f94;
+    }
+    .admin-footer-link {
+      display: inline-block; color: #7c8d97; font-size: 11px; margin-top: 8px; cursor: pointer; text-decoration: underline;
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">Furniture Store</div>
-    <div class="nav-actions">
-      <!-- Viewer ko sirf catalog dikhega; admin button sirf logged-in session mein ya shortcut se khulega -->
-      <button id="logoutBtn" class="hidden" type="button">Logout</button>
+    <div class="logo">
+      <img src="logo.jpg" alt="AMPR Homes Logo" onerror="this.src='https://placehold.co/100x100/142731/e2b877?text=AMPR'">
+      <div class="logo-text">
+        <h1>AMPR Homes</h1>
+        <p>Transforming Spaces</p>
+      </div>
     </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#furniture">Furniture</a>
+      <a href="#order">Order Form</a>
+      <a href="#contact">Contact</a>
+      <button id="adminToggleBtn" type="button" onclick="openAdminLogin()" style="display: none;">Admin Panel</button>
+    </nav>
   </header>
 
-  <main>
-    <!-- Viewer Section -->
-    <section id="viewerSection">
-      <h2>Hamare Furniture</h2>
-      <div class="grid" id="productList">
-        <div class="card">
-          <h3>Teak Wood Sofa</h3>
-          <p>Price: ₹28,500</p>
-        </div>
-        <div class="card">
-          <h3>Dining Table (6 Seater)</h3>
-          <p>Price: ₹22,000</p>
+  <section class="hero" id="home">
+    <img src="logo.jpg" alt="AMPR Homes" class="hero-logo" onerror="this.src='https://placehold.co/150x150/142731/e2b877?text=AMPR'">
+    <br>
+    <div class="badge">Custom Furniture, Stonework &amp; Interior Fabrication</div>
+    <h2>Shandar aur Majboot Custom Furniture</h2>
+    <p>Ghar aur office ke liye bespoke furniture, stonework aur interior fabrication — seedha hamari workshop, Mayapuri Phase-2, New Delhi se.</p>
+    <div class="hero-btns">
+      <a href="#furniture" class="btn-primary">Furniture Dekhein</a>
+      <a href="#order" class="btn-outline">Order / Rate Puchhein</a>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature-box"><h4>Custom Design</h4><p>Aapke size ke hisaab se</p></div>
+    <div class="feature-box"><h4>Direct Workshop</h4><p>Mayapuri Phase-2, New Delhi</p></div>
+    <div class="feature-box"><h4>Premium Finish</h4><p>Stone, Resin &amp; Solid Wood</p></div>
+    <div class="feature-box"><h4>GST Billing</h4><p>GSTIN: 07ALZPD1952C1Z3</p></div>
+  </section>
+
+  <section id="adminPanel" style="display: none;">
+    <h3>Admin Panel — Item Add / Edit / Upload</h3>
+    <input type="hidden" id="editIndex" value="-1">
+    <div class="admin-grid">
+      <input type="text" id="itemName" placeholder="Item ka naam (e.g. Corner Sofa)">
+      <input type="text" id="itemPrice" placeholder="Rate (e.g. ₹45,000 ya Custom Size)">
+      <input type="file" id="itemPhotoFile" accept="image/*">
+    </div>
+    <textarea id="itemDesc" rows="2" placeholder="Item ki short details / size likhein..." autocomplete="off"></textarea>
+    <div class="admin-actions">
+      <button class="btn-admin btn-add" type="button" onclick="saveItem()">+ Item Save Karein</button>
+      <button class="btn-admin btn-download" type="button" onclick="downloadUpdatedSite()">Download Updated index.html</button>
+      <button class="btn-admin btn-logout" type="button" onclick="logoutAdmin()">Logout</button>
+    </div>
+  </section>
+
+  <section class="section" id="furniture">
+    <div class="section-title">
+      <span>Hamara Collection</span>
+      <h3>Hamare Furniture Products</h3>
+    </div>
+    <div class="products-grid" id="productsContainer">
+      <div class="card">
+        <img src="https://placehold.co/600x400/e9e2d8/142731?text=AMPR+Furniture" alt="Sample Furniture">
+        <div class="card-body">
+          <h4>Custom Sofa Set</h4>
+          <p>Solid wood frame aur premium fabric finish.</p>
+          <div class="price">₹45,000</div>
+          <a class="btn-whatsapp" href="https://wa.me/919999999999?text=Custom%20Sofa%20Set" target="_blank" rel="noopener">WhatsApp Enquiry</a>
+          <div class="card-admin-btns">
+            <button class="btn-edit-item" type="button" onclick="editItem(this)">Edit</button>
+            <button class="btn-del-item" type="button" onclick="deleteItem(this)">Delete</button>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Admin Panel (Default mein completely hidden) -->
-    <section id="adminPanel" class="hidden" aria-hidden="true">
-      <div class="admin-top">
-        <h2>Admin Panel</h2>
-        <button id="panelLogoutBtn" type="button">Logout</button>
-      </div>
-      <p>Yahan aap naye furniture add, edit ya delete kar sakte hain.</p>
-      <form id="addProductForm">
-        <input type="text" id="prodName" placeholder="Furniture ka naam" required />
-        <input type="number" id="prodPrice" placeholder="Price (₹)" required />
-        <button type="submit">Add Product</button>
-      </form>
-    </section>
-  </main>
-
-  <!-- Password Modal (Default mein hidden) -->
-  <div id="loginModal" class="modal-backdrop hidden">
-    <div class="modal">
-      <h3>Admin Login</h3>
-      <form id="loginForm">
-        <input type="password" id="adminPassword" placeholder="Password daalein" autocomplete="off" required />
-        <button type="submit">Unlock Admin</button>
-        <button type="button" id="cancelLoginBtn">Cancel</button>
-        <div class="error" id="loginError"></div>
+  <section class="section" id="order">
+    <div class="section-title"><span>Enquiry</span><h3>Order / Rate Form</h3></div>
+    <div class="form-container">
+      <form onsubmit="event.preventDefault(); alert('Enquiry received.');">
+        <div class="form-group"><label>Aapka Naam</label><input type="text" required></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" required></div>
+        <div class="form-group"><label>Details</label><textarea rows="3"></textarea></div>
+        <button class="btn-submit" type="submit">Submit Enquiry</button>
       </form>
     </div>
-  </div>
+  </section>
+
+  <footer id="contact">
+    <div class="footer-grid">
+      <div>
+        <img src="logo.jpg" alt="AMPR Homes" class="footer-logo" onerror="this.src='https://placehold.co/120x120/142731/e2b877?text=AMPR'">
+        <h4>AMPR Homes</h4>
+        <p>C-132 Mayapuri Phase-2 Industrial Area, New Delhi - 110064</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#furniture">Furniture</a>
+        <a href="#order">Order Form</a>
+        <span class="admin-footer-link" onclick="openAdminLogin()">Admin Login</span>
+      </div>
+    </div>
+    <div class="copyright">© AMPR Homes</div>
+  </footer>
 
   <script>
-    // Note: Pure HTML/JS mein password source code mein dikh sakta hai.
-    // Real live store ke liye Firebase/Supabase Auth ya backend session use karein.
-    const ADMIN_KEY = "furniture_admin_auth_v1";
-    const DEMO_PASS_HASH = "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9"; // "admin123"
+    (function () {
+      const AUTH_KEY = "ampr_admin_session_v1";
+      // Demo hash for "admin123". Apne naye password ka SHA-256 hash yahan dalein.
+      const ADMIN_HASH = "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9";
+      const panel = document.getElementById("adminPanel");
+      const toggleBtn = document.getElementById("adminToggleBtn");
 
-    const adminPanel = document.getElementById("adminPanel");
-    const loginModal = document.getElementById("loginModal");
-    const loginForm = document.getElementById("loginForm");
-    const passInput = document.getElementById("adminPassword");
-    const loginError = document.getElementById("loginError");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const panelLogoutBtn = document.getElementById("panelLogoutBtn");
-    const productList = document.getElementById("productList");
-    const addProductForm = document.getElementById("addProductForm");
-
-    async function sha256(text) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
-    }
-
-    function isAuthenticated() {
-      return sessionStorage.getItem(ADMIN_KEY) === "true";
-    }
-
-    function syncAdminUI() {
-      const authed = isAuthenticated();
-      adminPanel.classList.toggle("hidden", !authed);
-      adminPanel.setAttribute("aria-hidden", String(!authed));
-      logoutBtn.classList.toggle("hidden", !authed);
-      if (authed) {
-        loginModal.classList.add("hidden");
+      async function sha256(str) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
       }
-    }
 
-    function openLoginModal() {
-      loginError.textContent = "";
-      passInput.value = "";
-      loginModal.classList.remove("hidden");
-      passInput.focus();
-    }
-
-    function logout() {
-      sessionStorage.removeItem(ADMIN_KEY);
-      passInput.value = "";
-      syncAdminUI();
-      // History replace taaki Back button se cached admin state wapas na aaye
-      history.replaceState(null, "", location.pathname + location.search);
-      location.replace(location.pathname + location.search);
-    }
-
-    // Secret shortcut: Ctrl + Shift + A (ya ?admin=1 tabhi jab aapko open karna ho)
-    window.addEventListener("keydown", (e) => {
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
-        e.preventDefault();
-        if (!isAuthenticated()) openLoginModal();
+      function isAuthed() {
+        return sessionStorage.getItem(AUTH_KEY) === "1";
       }
-    });
 
-    loginForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const digest = await sha256(passInput.value);
-      if (digest === DEMO_PASS_HASH) {
-        sessionStorage.setItem(ADMIN_KEY, "true");
-        history.pushState({ admin: true }, "", location.pathname + "#admin");
-        syncAdminUI();
-      } else {
-        loginError.textContent = "Galat password.";
+      function applyAuthUI() {
+        const ok = isAuthed();
+        if (panel) panel.style.display = ok ? "block" : "none";
+        if (toggleBtn) toggleBtn.style.display = ok ? "inline-block" : "none";
+        document.querySelectorAll(".card-admin-btns").forEach((el) => {
+          el.style.display = ok ? "flex" : "none";
+        });
       }
-    });
 
-    document.getElementById("cancelLoginBtn").addEventListener("click", () => {
-      passInput.value = "";
-      loginModal.classList.add("hidden");
-    });
+      window.openAdminLogin = async function () {
+        const pwd = prompt("Admin password daalein:");
+        if (!pwd) return;
+        if ((await sha256(pwd)) === ADMIN_HASH) {
+          sessionStorage.setItem(AUTH_KEY, "1");
+          applyAuthUI();
+        } else {
+          alert("Galat password.");
+        }
+      };
 
-    logoutBtn.addEventListener("click", logout);
-    panelLogoutBtn.addEventListener("click", logout);
+      window.logoutAdmin = function () {
+        sessionStorage.removeItem(AUTH_KEY);
+        applyAuthUI();
+        const cleanUrl = location.pathname + location.search;
+        history.replaceState(null, "", cleanUrl);
+        location.replace(cleanUrl);
+      };
 
-    addProductForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!isAuthenticated()) {
-        logout();
-        return;
-      }
-      const name = document.getElementById("prodName").value.trim();
-      const price = Number(document.getElementById("prodPrice").value);
-      if (!name || !price) return;
+      window.saveItem = function () {
+        if (!isAuthed()) return window.logoutAdmin();
+        const name = document.getElementById("itemName").value.trim();
+        const price = document.getElementById("itemPrice").value.trim();
+        const desc = document.getElementById("itemDesc").value.trim();
+        if (!name || !price) return alert("Naam aur rate zaroori hai.");
 
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `<h3>${name}</h3><p>Price: ₹${price.toLocaleString("en-IN")}</p>`;
-      productList.appendChild(card);
-      addProductForm.reset();
-    });
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML =
+          '<img src="https://placehold.co/600x400/e9e2d8/142731?text=AMPR+Furniture" alt="">' +
+          '<div class="card-body"><h4></h4><p></p><div class="price"></div>' +
+          '<a class="btn-whatsapp" href="https://wa.me/919999999999" target="_blank" rel="noopener">WhatsApp Enquiry</a>' +
+          '<div class="card-admin-btns" style="display:flex;">' +
+          '<button class="btn-edit-item" type="button" onclick="editItem(this)">Edit</button>' +
+          '<button class="btn-del-item" type="button" onclick="deleteItem(this)">Delete</button>' +
+          '</div></div>';
+        card.querySelector("h4").textContent = name;
+        card.querySelector("p").textContent = desc || "Custom finish available.";
+        card.querySelector(".price").textContent = price;
+        document.getElementById("productsContainer").appendChild(card);
+      };
 
-    // Page load aur browser Back/Forward (bfcache) dono par lock verify karein
-    window.addEventListener("pageshow", () => {
-      if (location.hash === "#admin" && !isAuthenticated()) {
-        history.replaceState(null, "", location.pathname + location.search);
-      }
-      syncAdminUI();
-    });
+      window.editItem = function (btn) {
+        if (!isAuthed()) return window.logoutAdmin();
+        const card = btn.closest(".card");
+        const nextName = prompt("Naya naam:", card.querySelector("h4").textContent);
+        if (nextName) card.querySelector("h4").textContent = nextName;
+      };
 
-    window.addEventListener("popstate", () => {
-      if (!isAuthenticated()) {
-        syncAdminUI();
-      }
-    });
+      window.deleteItem = function (btn) {
+        if (!isAuthed()) return window.logoutAdmin();
+        btn.closest(".card").remove();
+      };
 
-    syncAdminUI();
+      window.downloadUpdatedSite = function () {
+        const clone = document.documentElement.cloneNode(true);
+        const cPanel = clone.querySelector("#adminPanel");
+        const cBtn = clone.querySelector("#adminToggleBtn");
+        if (cPanel) cPanel.style.display = "none";
+        if (cBtn) cBtn.style.display = "none";
+        clone.querySelectorAll(".card-admin-btns").forEach((el) => { el.style.display = "none"; });
+
+        const blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], { type: "text/html;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "index.html";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      };
+
+      window.addEventListener("keydown", (e) => {
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
+          e.preventDefault();
+          if (!isAuthed()) window.openAdminLogin();
+        }
+      });
+
+      window.addEventListener("pageshow", applyAuthUI);
+      applyAuthUI();
+    })();
   </script>
 </body>
 </html>
